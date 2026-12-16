@@ -1,12 +1,14 @@
-import { PetCard } from "@/components/pets/PetCard";
-import { usePets } from "@/hooks/usePets";
-import { useTheme } from "@/hooks/useTheme";
-import { createHomeStyles } from "@/styles/homeStyles";
-import { useMemo } from "react";
-import { ActivityIndicator, FlatList, Text, View } from "react-native";
+import { useMemo } from 'react';
+import { ActivityIndicator, FlatList, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import { PetCard } from '@/components/pets/PetCard';
+import { usePets } from '@/hooks/usePets';
+import { useTheme } from '@/hooks/useTheme';
+import { createHomeStyles } from '@/styles/homeStyles';
 
 export default function HomeScreen() {
-  const { pets, isLoading, error } = usePets();
+  const { data: pets, isLoading, isError } = usePets();
+  const router = useRouter();
   const colors = useTheme();
   const styles = useMemo(() => createHomeStyles(colors), [colors]);
 
@@ -18,10 +20,10 @@ export default function HomeScreen() {
     );
   }
 
-  if (error) {
+  if (isError) {
     return (
       <View style={styles.center}>
-        <Text style={styles.error}>{error}</Text>
+        <Text style={styles.error}>Could not load pets.</Text>
       </View>
     );
   }
@@ -32,7 +34,12 @@ export default function HomeScreen() {
       contentContainerStyle={styles.list}
       data={pets}
       keyExtractor={(pet) => pet.id}
-      renderItem={({ item }) => <PetCard pet={item} />}
+      renderItem={({ item }) => (
+        <PetCard
+          pet={item}
+          onPress={(pet) => router.push({ pathname: '/pets/[id]', params: { id: pet.id } })}
+        />
+      )}
     />
   );
 }

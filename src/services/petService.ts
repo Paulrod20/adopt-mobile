@@ -6,7 +6,16 @@ const MOCK_PETS: Pet[] = [
     { id: '3', name: 'Max', species: 'dog', breed: 'Labrador', ageYears: 4 }
 ];
 
+const simulateLatency = () => new Promise((resolve) => setTimeout(resolve, 600));
+
 export async function getPets(): Promise<Pet[]> {
-    await new Promise(resolve => setTimeout(resolve, 600)); // Simulate network delay
+    await simulateLatency(); // Simulate network delay
     return MOCK_PETS;
+}
+
+export async function getPetById(id: string): Promise<Pet | undefined> {
+    await simulateLatency(); // Simulate network delay
+    const pet = MOCK_PETS.find((p) => p.id === id);
+    if (!pet) throw new Error('Pet not found');
+    return pet;
 }

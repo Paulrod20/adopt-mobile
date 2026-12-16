@@ -10,10 +10,7 @@ export const createPetCardStyles = (colors: ThemeColors) =>
       borderRadius: 12,
       padding: Spacing.three,
     },
-    name: { color: colors.text, fontSize: 18, fontWeight: "600" },
-    details: {
-      color: colors.textSecondary,
-      fontSize: 14,
-      marginTop: Spacing.one,
-    },
+    pressed: { opacity: 0.7 },
+    name: { color: colors.text, fontSize: 18, fontWeight: '600' },
+    details: { color: colors.textSecondary, fontSize: 14, marginTop: Spacing.one },
   });
